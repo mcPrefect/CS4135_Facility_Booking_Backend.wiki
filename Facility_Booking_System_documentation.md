@@ -4,6 +4,16 @@ Welcome to the CS4135_Facility_Booking_System wiki!
 University facility (e.g., lecture rooms, lab rooms, sport areas) is usually in high demand and difficult to coordinate. This project provides a facility booking system that allows authenticated students and stuff to reserve facilities, while administrators can review and approve booking requests. The system aims to provide controlled access, prevent scheduling conflicts, support facility management, and offer user-friendly functionalities.
 
 # 2. System Architecture
+Frontend: 
+ - Uses React
+ - Communicates with the backend via HTTP requests
+
+Backend: 
+ - Uses microservices architecture with Spring Boot
+ - Services are accessed through an API Gateway
+ - Services communicate via REST and message broker
+
+# 3. Project Structure
 ### Backend Repository Structure
 
 ```
@@ -88,7 +98,7 @@ The repositories follow a **domain-aligned modular structure**. Each service is 
 
 This structure mirrors real-world distributed system repository organisation used in industry microservice architectures.
 
-# 4. API endpoints
+# 5. API endpoints
 Each microservice exposes REST endpoints documented using OpenAPI/Swagger.
 
 ### Core Services
@@ -124,4 +134,4 @@ All services must follow a shared logging specification:
 - Security events must be logged (authentication failures, approvals, booking state changes)  
 - Logs must never contain sensitive data such as passwords or tokens  
 
-# 5. Decisions log
+# 6. Decisions log
