@@ -135,3 +135,29 @@ All services must follow a shared logging specification:
 - Logs must never contain sensitive data such as passwords or tokens  
 
 # 6. Decisions log
+
+## ADR-001: Two-Repository Architecture (Feb 11, 2026)
+**Decision**: Separate backend and frontend repositories  
+**Rationale**: Independent deployment cycles, clear separation of concerns, aligns with TA recommendation  
+**Team decision**
+
+## ADR-002: Microservices Domain Boundaries (Feb 10, 2026)
+**Decision**: Six backend services - User, Facility, Booking, Approval, Notification, NLP  
+**Rationale**: Clear bounded contexts, enables parallel development, one service per team member  
+**Team decision**
+
+## ADR-003: JWT Authentication (Feb 10, 2026)
+**Decision**: JWT tokens stored in HTTPOnly cookies  
+**Rationale**: Industry-standard, stateless architecture, prevents XSS attacks  
+**Team decision**
+
+## ADR-004: NLP Service Technology Stack (Feb 12, 2026)
+**Decision**: FastAPI (Python) + OpenAI GPT API  
+**Rationale**: Optimised for NLP workloads, demonstrates independent learning, 
+**Team decision**
+
+## ADR-005: Event-Driven Communication (Feb 11, 2026)
+**Decision**: RabbitMQ message broker for async events  
+**Rationale**: Decouples services, reliable notification delivery, supports event sourcing  
+**Key events**: BookingRequested, BookingApproved, BookingRejected, BookingCancelled  
+**Team decision**
