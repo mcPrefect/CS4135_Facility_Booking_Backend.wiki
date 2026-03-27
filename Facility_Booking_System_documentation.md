@@ -164,7 +164,9 @@ All services must follow a shared logging specification:
 
 ### ADR-005: Responsible Split Adjustment (Mar 27, 2026)
 **Decision**: The team decided to revert to the orginal reponsibility split, where one team member is responsible for the frontend and API integration with backend and other team members focus in backend microservices.
+
 **Rationale**: The revised plan (each member handling both a microservice and its corresponding frontend) was reconsidered due to potential issues with frontend consistency and Booking & Approval integration.
 A single dedicated frontend owner provides better UI consistency, clearer ownership, and reduces integration risks across services.
 Additionally, te change was made before implementation began, minimizing disruption.
+
 **Team decision**
