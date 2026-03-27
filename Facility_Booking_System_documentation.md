@@ -167,6 +167,6 @@ All services must follow a shared logging specification:
 
 **Rationale**: The revised plan (each member handling both a microservice and its corresponding frontend) was reconsidered due to potential issues with frontend consistency and Booking & Approval integration.
 A single dedicated frontend owner provides better UI consistency, clearer ownership, and reduces integration risks across services.
-Additionally, te change was made before implementation began, minimizing disruption.
+Additionally, the change was made before implementation began, minimizing disruption.
 
 **Team decision**
