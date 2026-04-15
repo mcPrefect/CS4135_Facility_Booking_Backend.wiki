@@ -212,3 +212,65 @@ Owner: Kevin Burke
 Owner: Kevin Burke
 
 **Team decision**
+
+# 7. Event Storming Session
+
+## Session Details
+
+| Field | Value |
+|---|---|
+| Date | April 2026 |
+| Tool | Miro |
+| Session Type | Remote collaborative session |
+
+## Participants
+
+| Name | Student ID | Bounded Context |
+|---|---|---|
+| Jing Peng | 22301658 | User Context |
+| Eryk Marcinkowski | 22374248 | Facility Context |
+| Darren Nugent | 22365893 | Booking and Approval Context |
+| Kevin Burke | 22355634 | Notification and Logging Context |
+| Michael Cronin | 22336842 | NLP Context |
+| Muadh Muhsin Zibiri | 22235302 | Frontend and API Integration |
+
+## Event Storm Board
+
+[INSERT MIRO BOARD SCREENSHOT HERE]
+
+## Key Discoveries Per Context
+
+### User Context
+- Generic 401 response prevents email enumeration (H2)
+- JWT secret externalised to environment variables (H3)
+- Event publishing failure made non-blocking to registration flow (H4)
+
+### Facility Context
+- OCCUPIED clarified as admin-set physical state only — not booking availability (H1, ADR-007)
+- One-way dependency enforced — Booking Service never modifies Facility status (H2, ADR-008)
+- FacilityRetired replaces FacilityDeleted to preserve booking history (ADR-010)
+- INV-F9 identified — new facilities must always start AVAILABLE, led to factory method pattern
+- INV-F6 identified — maintenance windows cannot overlap, aggregate validation added
+
+### Booking and Approval Context
+- Booking and Approval separated into two independent aggregates (ADR-009)
+- Idempotency check required at Approval boundary for RabbitMQ redelivery (ADR-011)
+- Auto-cancellation required when FacilityStatusChanged to MAINTENANCE or RETIRED
+- ACTIVE and COMPLETED bookings must not be cancellable (INV-B6)
+
+### Notification and Logging Context
+- Email resolution requires synchronous call to User Service (ADR-012)
+- CorrelationId elevated to first-class domain concept for distributed tracing (ADR-013)
+- DispatchResult introduced as a value object replacing a simple boolean flag
+- Dead-letter queue added for unprocessable messages
+
+### NLP Context
+- Dual ACL boundary confirmed — OpenAI response translation and Java/Spring output compatibility
+- NLP Service handles duplicate events idempotently under at-least-once delivery
+
+## How Outcomes Linked to the Model
+
+All discoveries are documented in the Assignment 3 report under Part B
+Translation of Insights for each bounded context. Each delta table entry
+references the specific invariant, model change, and document section it
+produced.
