@@ -236,7 +236,11 @@ Owner: Kevin Burke
 
 ## Event Storm Board
 
-[INSERT MIRO BOARD SCREENSHOT HERE]
+<img width="854" height="762" alt="image" src="https://github.com/user-attachments/assets/63c9682d-6e90-4586-8a70-43c70afc21ea" />
+<img width="1085" height="844" alt="image" src="https://github.com/user-attachments/assets/a1689e87-58a4-4b69-842f-292089c98893" />
+<img width="838" height="653" alt="image" src="https://github.com/user-attachments/assets/ae2f556f-14ba-4606-819a-5297335bc39c" />
+<img width="738" height="663" alt="image" src="https://github.com/user-attachments/assets/7975a3c3-d12d-4c8a-930a-62d266d16c26" />
+
 
 ## Key Discoveries Per Context
 
