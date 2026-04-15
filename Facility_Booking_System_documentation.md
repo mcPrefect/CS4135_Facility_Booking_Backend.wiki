@@ -169,4 +169,46 @@ All services must follow a shared logging specification:
 A single dedicated frontend owner provides better UI consistency, clearer ownership, and reduces integration risks across services.
 Additionally, the change was made before implementation began, minimizing disruption.
 
+### ADR-007: Facility Status Separation from Booking Availability (Apr 2, 2026)
+**Decision**: OCCUPIED on the Facility Service means admin-set physical occupancy only. Time-slot availability is owned by the Booking Service in its own database.
+
+**Rationale**: Raised as a hotspot during event storming. Merging the two concerns would create a circular dependency between services and blur bounded context ownership.
+Owner: Eryk Marcinkowski
+
+### ADR-008: One-Way Dependency Between Facility and Booking (Apr 2, 2026)
+**Decision**: Facility Service publishes events; Booking Service listens and reacts. Booking Service never calls back to modify Facility status.
+
+**Rationale**: Also raised during event storming. A bidirectional dependency would introduce tight coupling and risk circular event loops between the two contexts.
+Owner: Eryk Marcinkowski, Darren Nugent
+
+### ADR-009: Booking and Approval as Separate Aggregates (Apr 4, 2026)
+**Decision**: Booking and ApprovalTask are modelled as two separate aggregates correlated via bookingId, not one combined aggregate.
+
+**Rationale**: Event storming revealed that the approval workflow has its own independent lifecycle and actors separate from the booking lifecycle. Combining them would violate single responsibility and unnecessarily couple user-facing and admin-facing flows.
+Owner: Darren Nugent
+
+### ADR-010: FacilityRetired Replaces FacilityDeleted (Apr 5, 2026)
+**Decision**: DELETE /api/v1/facilities/{id} performs a soft delete by setting status to RETIRED. Records are never physically removed from the database.
+
+**Rationale**: Hard deletion would orphan existing booking records and break booking history. RETIRED is a terminal status — no further transitions are permitted once set.
+Owner: Eryk Marcinkowski
+
+### ADR-011: Idempotency Check at the Approval Boundary (Apr 7, 2026)
+**Decision**: ApprovalService checks whether an ApprovalTask already exists for a bookingId before creating a new one. Duplicate messages are silently discarded.
+
+**Rationale**: RabbitMQ at-least-once delivery means BookingCreated events can be redelivered. Without this check a redelivered message would create a second ApprovalTask for the same booking.
+Owner: Darren Nugent
+
+### ADR-012: Notification Service Resolves Email via User Service (Apr 9, 2026)
+**Decision**: Notification Service calls User Service (GET /api/users/{userId}/contact) to resolve the recipient email address. If unavailable, the channel degrades to IN_APP only.
+
+**Rationale**: RabbitMQ event payloads only carry userId, not email. The Notification Service must not store user contact details itself as that would violate bounded context ownership.
+Owner: Kevin Burke
+
+### ADR-013: CorrelationId as a First-Class Domain Concept (Apr 12, 2026)
+**Decision**: CorrelationId is a formal value object in the Notification and Logging context, propagated across all services via X-Correlation-ID HTTP headers and RabbitMQ message headers.
+
+**Rationale**: Without it there was no way to trace a chain of calls across a distributed transaction. Treating it as a domain concept rather than an infrastructure detail makes distributed tracing explicit and auditable.
+Owner: Kevin Burke
+
 **Team decision**
