@@ -110,10 +110,15 @@ Each microservice exposes REST endpoints documented using OpenAPI/Swagger.
 - GET `/bookings/{id}`
 
 **Facility Service**
-- GET `/facilities`
-- POST `/facilities`
-- PUT `/facilities/{id}`
-- DELETE `/facilities/{id}`
+- GET  /api/v1/facilities
+- GET  /api/v1/facilities/{id}
+- GET  /api/v1/facilities/{id}/exists
+- GET  /api/v1/facilities/lookup/batch
+- POST /api/v1/facilities
+- PUT  /api/v1/facilities/{id}
+- PATCH /api/v1/facilities/{id}/status
+- DELETE /api/v1/facilities/{id}
+- POST /api/v1/facilities/{id}/maintenanc
 
 **Approval Service**
 - GET `/approvals/pending`
