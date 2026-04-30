@@ -1,0 +1,2 @@
+Notification Service – Incorporation of Received Feedback
+Feedback was received from the reviewing group identifying that hardcoded SMTP credentials in application.yml were bypassing the Config Server and causing the mail health indicator to report the service as unhealthy in Eureka (HTTP 503). In response, the credentials were replaced with environment variable references (${MAIL_USERNAME} and ${MAIL_PASSWORD}), and management.health.mail.enabled: false was added to exclude the mail indicator from the top-level health rollup.
