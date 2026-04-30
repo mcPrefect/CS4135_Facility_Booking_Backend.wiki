@@ -82,4 +82,4 @@ Authorization:
 - Failure scenarios:
 - Messaging failure handling
 
-Code changes can be found in this commit message: https://github.com/mcPrefect/CS4135_Facility_Booking_Backend/commit/42d82df2d71a628b6e5819e8764de85b7566672b
+Code changes can be found in this commit: https://github.com/mcPrefect/CS4135_Facility_Booking_Backend/commit/42d82df2d71a628b6e5819e8764de85b7566672b
