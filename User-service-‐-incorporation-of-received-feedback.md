@@ -64,22 +64,5 @@ Improvement (Design Enhancement)
     - Non-blocking retry strategies (e.g., outbox pattern)
 
 
-6. Testing Coverage Improvements
-
-Issue
-Test coverage was minimal, with only basic context-loading tests present.
-
-Improvement
-Additional test scenarios were identified:
-
-Registration:
-- Duplicate email conflict
-- Validation failures
-Login:
-- Invalid credentials (401 response)
-Authorization:
-- Role-based access control
-- Failure scenarios:
-- Messaging failure handling
 
 Code changes can be found in this commit: https://github.com/mcPrefect/CS4135_Facility_Booking_Backend/commit/42d82df2d71a628b6e5819e8764de85b7566672b
